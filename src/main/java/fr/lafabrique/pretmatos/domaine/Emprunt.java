@@ -7,6 +7,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 
@@ -17,13 +20,18 @@ public class Emprunt {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull(message = "Le matériel est obligatoire")
     @ManyToOne(fetch = FetchType.LAZY)
     private Materiel materiel;
 
+    @NotBlank(message = "Le nom de l'emprunteur est obligatoire")
+    @Size(max = 80, message = "80 caractères maximum")
     private String emprunteur;
 
+    @NotNull(message = "La date d'emprunt est obligatoire")
     private LocalDate dateEmprunt;
 
+    @NotNull(message = "La date de retour est obligatoire")
     private LocalDate dateRetourPrevue;
 
     private LocalDate dateRetour;

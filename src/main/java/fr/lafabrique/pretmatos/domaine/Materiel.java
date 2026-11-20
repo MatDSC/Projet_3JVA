@@ -1,6 +1,9 @@
 package fr.lafabrique.pretmatos.domaine;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Materiel {
@@ -9,10 +12,15 @@ public class Materiel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Le nom est obligatoire")
+    @Size(max = 80, message = "80 caractères maximum")
     private String nom;
 
+    @NotBlank(message = "Le numéro d'inventaire est obligatoire")
+    @Size(max = 20, message = "20 caractères maximum")
     private String numeroInventaire;
 
+    @NotNull(message = "La catégorie est obligatoire")
     @Enumerated(EnumType.STRING)
     private Categorie categorie;
 
