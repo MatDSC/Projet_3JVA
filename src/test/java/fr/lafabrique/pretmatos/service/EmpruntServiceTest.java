@@ -197,7 +197,7 @@ class EmpruntServiceTest {
                 null
         );
 
-        when(empruntRepository.findById(1L))
+        when(empruntRepository.findByIdAvecMateriel(1L))
                 .thenReturn(Optional.of(emprunt));
 
         when(empruntRepository.save(any(Emprunt.class)))
@@ -222,7 +222,7 @@ class EmpruntServiceTest {
                 aujourdHui.minusDays(1)
         );
 
-        when(empruntRepository.findById(1L))
+        when(empruntRepository.findByIdAvecMateriel(1L))
                 .thenReturn(Optional.of(emprunt));
 
         assertThatThrownBy(() ->

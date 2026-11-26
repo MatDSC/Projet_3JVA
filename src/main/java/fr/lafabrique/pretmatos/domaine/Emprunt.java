@@ -37,7 +37,6 @@ public class Emprunt {
     private LocalDate dateRetour;
 
     protected Emprunt() {
-        // Constructeur requis par JPA
     }
 
     public Emprunt(Materiel materiel, String emprunteur, LocalDate dateEmprunt, LocalDate dateRetourPrevue, LocalDate dateRetour) {

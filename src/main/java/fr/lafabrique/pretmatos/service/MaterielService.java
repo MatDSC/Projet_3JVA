@@ -26,27 +26,25 @@ public class MaterielService {
 
         return materielRepository.findById(id)
                 .filter(Materiel::isActif)
-                .orElseThrow(() ->
-                        new MaterielIntrouvableException(id)
+                .orElseThrow(() -> new MaterielIntrouvableException(id)
                 );
     }
 
     @Transactional
     public Materiel ajouterMateriel(Materiel materiel) {
 
-        boolean existe = materielRepository
-                .existsByNumeroInventaire(
-                        materiel.getNumeroInventaire()
-                );
+        boolean existe = materielRepository.existsByNumeroInventaire(materiel.getNumeroInventaire());
 
         if (existe) {
-            throw new NumeroInventaireDejaUtiliseException(
-                    materiel.getNumeroInventaire()
-            );
+            throw new NumeroInventaireDejaUtiliseException(materiel.getNumeroInventaire());
         }
 
         materiel.setActif(true);
 
         return materielRepository.save(materiel);
+    }
+
+    public boolean numeroInventaireExiste(String numeroInventaire) {
+        return materielRepository.existsByNumeroInventaire(numeroInventaire);
     }
 }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/mise-en-page :: entete('Emprunts en retard')}"></head>
+
+<body>
+
+<header th:replace="~{fragments/mise-en-page :: navigation}"></header>
+
+<main class="conteneur">
+
+  <h1>Emprunts en retard</h1>
+
+  <div th:replace="~{fragments/mise-en-page :: messages}"></div>
+
+  <p th:if="${#lists.isEmpty(emprunts)}">
+    Aucun emprunt en retard.
+  </p>
+
+  <table th:unless="${#lists.isEmpty(emprunts)}">
+
+    <thead>
+    <tr>
+      <th>Numéro d'inventaire</th>
+      <th>Matériel</th>
+      <th>Emprunteur</th>
+      <th>Retour prévu</th>
+      <th>Retard</th>
+      <th>Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="ligne : ${emprunts}">
+
+      <td th:text="${ligne.emprunt.materiel.numeroInventaire}"></td>
+
+      <td th:text="${ligne.emprunt.materiel.nom}"></td>
+
+      <td th:text="${ligne.emprunt.emprunteur}"></td>
+
+      <td th:text="${ligne.emprunt.dateRetourPrevue}"></td>
+
+      <td>
+        <strong th:text="${ligne.joursDeRetard + ' jour(s)'}"></strong>
+      </td>
+
+      <td>
+        <form th:action="@{/emprunts/{id}/retour(id=${ligne.emprunt.id})}"
+              method="post">
+
+          <button type="submit" class="bouton">
+            Retour
+          </button>
+
+        </form>
+      </td>
+
+    </tr>
+    </tbody>
+
+  </table>
+
+</main>
+
+</body>
+</html>

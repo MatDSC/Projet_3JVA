@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/mise-en-page :: entete('Ajouter un matériel')}"></head>
+
+<body>
+
+<header th:replace="~{fragments/mise-en-page :: navigation}"></header>
+
+<main class="conteneur">
+
+    <h1>Ajouter un matériel</h1>
+
+    <p>Renseignez les informations du nouvel équipement.</p>
+
+    <div th:replace="~{fragments/mise-en-page :: messages}"></div>
+
+    <form th:action="@{/materiels}" th:object="${materielForm}" method="post">
+
+        <div class="champ">
+            <label for="nom">Nom du matériel</label>
+            <input type="text" id="nom" th:field="*{nom}">
+
+            <p class="erreur" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></p>
+        </div>
+
+        <div class="champ">
+            <label for="numeroInventaire">Numéro d'inventaire</label>
+            <input type="text" id="numeroInventaire"
+                   th:field="*{numeroInventaire}">
+
+            <p class="erreur" th:if="${#fields.hasErrors('numeroInventaire')}" th:errors="*{numeroInventaire}"></p>
+        </div>
+
+        <div class="champ">
+            <label for="categorie">Catégorie</label>
+
+            <select id="categorie" th:field="*{categorie}">
+                <option value="">-- Choisir une catégorie --</option>
+
+                <option th:each="categorie : ${categories}" th:value="${categorie}" th:text="${categorie}"></option>
+            </select>
+
+            <p class="erreur" th:if="${#fields.hasErrors('categorie')}" th:errors="*{categorie}"></p>
+        </div>
+
+        <button type="submit" class="bouton">
+            Enregistrer
+        </button>
+
+        <a th:href="@{/materiels}" class="bouton secondaire">Annuler</a>
+
+    </form>
+
+</main>
+
+</body>
+</html>

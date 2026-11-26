@@ -26,8 +26,7 @@ public class Materiel {
 
     private boolean actif;
 
-    protected Materiel() {
-        // Constructeur requis par JPA
+    public Materiel() {
     }
 
     public Materiel(String nom, String numeroInventaire,

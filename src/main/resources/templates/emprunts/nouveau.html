@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/mise-en-page :: entete('Nouvel emprunt')}"></head>
+
+<body>
+
+<header th:replace="~{fragments/mise-en-page :: navigation}"></header>
+
+<main class="conteneur">
+
+  <h1>Enregistrer un emprunt</h1>
+
+  <p>Renseignez les informations de l'emprunt.</p>
+
+  <div th:replace="~{fragments/mise-en-page :: messages}"></div>
+
+  <form th:action="@{/emprunts}"
+        th:object="${empruntForm}"
+        method="post">
+
+    <div class="erreur" th:if="${#fields.hasGlobalErrors()}">
+
+      <p th:each="erreur : ${#fields.globalErrors()}" th:text="${erreur}"></p>
+
+    </div>
+
+    <div class="champ">
+      <label for="materielId">Matériel</label>
+
+      <select id="materielId" th:field="*{materielId}">
+        <option value="">-- Choisir un matériel --</option>
+
+        <option th:each="materiel : ${materiels}"
+                th:value="${materiel.id}"
+                th:text="${materiel.nom + ' (' + materiel.numeroInventaire + ')'}">
+        </option>
+      </select>
+
+      <p class="erreur"
+         th:if="${#fields.hasErrors('materielId')}"
+         th:errors="*{materielId}">
+      </p>
+    </div>
+
+    <div class="champ">
+      <label for="emprunteur">Emprunteur</label>
+
+      <input type="text"
+             id="emprunteur"
+             th:field="*{emprunteur}">
+
+      <p class="erreur"
+         th:if="${#fields.hasErrors('emprunteur')}"
+         th:errors="*{emprunteur}">
+      </p>
+    </div>
+
+    <div class="champ">
+      <label for="dateEmprunt">Date d'emprunt</label>
+
+      <input type="date" id="dateEmprunt" name="dateEmprunt" th:value="${#temporals.format(empruntForm.dateEmprunt, 'yyyy-MM-dd')}">
+
+      <p class="erreur" th:if="${#fields.hasErrors('dateEmprunt')}" th:errors="*{dateEmprunt}"></p>
+    </div>
+
+    <div class="champ">
+      <label for="dateRetourPrevue">Date de retour prévue</label>
+
+      <input type="date" id="dateRetourPrevue" name="dateRetourPrevue" th:value="${#temporals.format(empruntForm.dateRetourPrevue, 'yyyy-MM-dd')}">
+
+      <p class="erreur" th:if="${#fields.hasErrors('dateRetourPrevue')}" th:errors="*{dateRetourPrevue}"></p>
+    </div>
+
+    <button type="submit" class="bouton">
+      Enregistrer l'emprunt
+    </button>
+
+    <a th:href="@{/materiels}" class="bouton secondaire">
+      Annuler
+    </a>
+
+  </form>
+
+</main>
+
+</body>
+</html>

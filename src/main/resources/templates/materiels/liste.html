@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/mise-en-page :: entete('Catalogue du matériel')}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/mise-en-page :: navigation}">
+</header>
+
+<main class="conteneur">
+
+    <div th:replace="~{fragments/mise-en-page :: messages}">
+    </div>
+
+    <h1>Catalogue du matériel</h1>
+
+    <p>Retrouvez ici les équipements disponibles et empruntés.</p>
+
+    <a th:href="@{/materiels/nouveau}" class="bouton">Ajouter un matériel</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Numéro</th>
+            <th>Matériel</th>
+            <th>Catégorie</th>
+            <th>Disponibilité</th>
+            <th>Emprunteur</th>
+            <th>Retour prévu</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="ligne : ${materiels}">
+            <td th:text="${ligne.materiel.numeroInventaire}"></td>
+            <td th:text="${ligne.materiel.nom}"></td>
+            <td th:text="${ligne.materiel.categorie}"></td>
+
+            <td>
+                    <span th:if="${ligne.disponible()}" class="disponible">Disponible</span>
+
+                <span th:unless="${ligne.disponible()}" class="indisponible"> Emprunté </span>
+            </td>
+
+            <td>
+                    <span th:if="${ligne.emprunt != null}" th:text="${ligne.emprunt.emprunteur}"></span>
+                <span th:if="${ligne.emprunt == null}">—</span>
+            </td>
+
+            <td>
+                    <span th:if="${ligne.emprunt != null}"
+                          th:text="${ligne.emprunt.dateRetourPrevue}">
+                    </span>
+                <span th:if="${ligne.emprunt == null}">—</span>
+            </td>
+
+            <td>
+                <a th:if="${ligne.disponible()}" th:href="@{/emprunts/nouveau(materielId=${ligne.materiel.id})}" class="bouton">Emprunter</a>
+
+                <form th:if="${ligne.emprunt != null}" th:action="@{/emprunts/{id}/retour(id=${ligne.emprunt.id})}" method="post">
+
+                    <button type="submit">Retour</button>
+                </form>
+            </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(materiels)}">
+            <td colspan="7">Aucun matériel actif</td>
+        </tr>
+        </tbody>
+    </table>
+
+</main>
+
+</body>
+</html>
