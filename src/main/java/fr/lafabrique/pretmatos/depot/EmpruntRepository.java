@@ -18,6 +18,7 @@ public interface EmpruntRepository extends JpaRepository<Emprunt, Long> {
 
     boolean existsByMaterielIdAndDateRetourIsNull(Long materielId);
 
+    @EntityGraph(attributePaths = "materiel")
     Page<Emprunt> findByEmprunteurOrderByDateEmpruntDesc(String emprunteur, Pageable pageable);
 
     @EntityGraph(attributePaths = "materiel")

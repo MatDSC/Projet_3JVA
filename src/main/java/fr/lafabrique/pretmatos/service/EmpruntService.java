@@ -5,6 +5,9 @@ import fr.lafabrique.pretmatos.domaine.Emprunt;
 import fr.lafabrique.pretmatos.domaine.Materiel;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -64,8 +67,7 @@ public class EmpruntService {
 
     @Transactional
     public Emprunt enregistrerRetour(Long empruntId) {
-        Emprunt emprunt = empruntRepository.findByIdAvecMateriel(empruntId)
-                .orElseThrow(() -> new EmpruntIntrouvableException(empruntId));
+        Emprunt emprunt = empruntRepository.findByIdAvecMateriel(empruntId).orElseThrow(() -> new EmpruntIntrouvableException(empruntId));
 
         if (emprunt.getDateRetour() != null) {
             throw new EmpruntDejaRenduException(empruntId);
@@ -90,5 +92,10 @@ public class EmpruntService {
         LocalDate aujourdHui = LocalDate.now(clock);
 
         return ChronoUnit.DAYS.between(emprunt.getDateRetourPrevue(), aujourdHui);
+    }
+
+    public Page<Emprunt> rechercherHistorique(String emprunteur, Pageable pageable) {
+
+        return empruntRepository.findByEmprunteurOrderByDateEmpruntDesc(emprunteur, pageable);
     }
 }

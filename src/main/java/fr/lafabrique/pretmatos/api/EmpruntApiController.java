@@ -3,6 +3,9 @@ package fr.lafabrique.pretmatos.api;
 import fr.lafabrique.pretmatos.domaine.Emprunt;
 import fr.lafabrique.pretmatos.service.*;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -143,5 +146,52 @@ public class EmpruntApiController {
                     e.getMessage()
             );
         }
+    }
+
+    @GetMapping
+    public ResponseEntity<Object> historique(
+            @RequestParam(required = false) String emprunteur,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        if (emprunteur == null || emprunteur.isBlank()) {
+            return creerErreur(
+                    HttpStatus.BAD_REQUEST,
+                    "Paramètre manquant",
+                    "Le paramètre emprunteur est obligatoire."
+            );
+        }
+
+        if (page < 0 || size < 1) {
+            return creerErreur(
+                    HttpStatus.BAD_REQUEST,
+                    "Pagination invalide",
+                    "La page doit être positive ou nulle et la taille supérieure à zéro."
+            );
+        }
+
+        Pageable pageable = PageRequest.of(page, size);
+
+        Page<Emprunt> resultats = empruntService.rechercherHistorique(
+                emprunteur,
+                pageable
+        );
+
+        List<EmpruntDto> contenu = resultats.getContent()
+                .stream()
+                .map(this::convertir)
+                .toList();
+
+        EmpruntHistoriqueDto reponse = new EmpruntHistoriqueDto(
+                contenu,
+                new EmpruntHistoriqueDto.PageInfo(
+                        resultats.getSize(),
+                        resultats.getNumber(),
+                        resultats.getTotalElements(),
+                        resultats.getTotalPages()
+                )
+        );
+
+        return ResponseEntity.ok(reponse);
     }
 }
