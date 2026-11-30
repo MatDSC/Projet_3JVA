@@ -90,7 +90,7 @@ public class EmpruntController {
 
             bindingResult.reject(
                     "emprunt.dureeDepassee",
-                    "La durée de l'emprunt dépasse la durée maximale autorisée (14 jours max)."
+                    "La durée de l'emprunt dépasse la durée maximale autorisée."
             );
 
         } catch (EmpruntDejaEnCoursException e) {
