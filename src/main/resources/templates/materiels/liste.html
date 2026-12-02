@@ -60,7 +60,7 @@
 
                 <form th:if="${ligne.emprunt != null}" th:action="@{/emprunts/{id}/retour(id=${ligne.emprunt.id})}" method="post">
 
-                    <button type="submit">Retour</button>
+                    <button type="submit" class="bouton">Retour</button>
                 </form>
             </td>
         </tr>
